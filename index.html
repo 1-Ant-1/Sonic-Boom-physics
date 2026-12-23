@@ -1,0 +1,192 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SONIC BOOM</title>
+        <link href="https://fonts.googleapis.com/css2?family=Schoolbell&display=swap" rel="stylesheet">
+        <style>
+                *
+                {
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                }
+                body 
+                {
+                        font-family: 'Schoolbell', cursive;
+                        background-color: #fffaf0;
+                        color: #30343b;
+                        line-height: 1.35;
+                }
+                header 
+                {
+                        padding: 18px 5% 14px;
+                        text-align: center;
+                        border-bottom: 2px dashed #c9bda9;
+                }
+
+                header h1 
+                {
+                        font-size: 52px;
+                        letter-spacing: 4px;
+                        color: #555555;
+                }
+
+                header p 
+                {
+                        font-size: 16px;
+                        letter-spacing: 1px;
+                        color: #555555;
+                }
+                main 
+                {
+                        width: 100%;
+                        padding: 25px 5%;
+                }
+
+                section 
+                {
+                        margin-bottom: 35px;
+                }
+
+                .intro 
+                {
+                        width: 100%;
+                        margin: 0 0 35px 0;
+                }
+
+                .simulation 
+                {
+                        width: 100%;
+                        margin: 0 0 35px 0;
+                }
+                section h2 
+                {
+                        font-size: 40px;
+                        line-height: 1.15;
+                        margin: 8px 0;
+                        color: #666666;
+                }
+
+                section h3 
+                {
+                        font-size: 28px;
+                        margin-bottom: 8px;
+                        color: #666666;
+                }
+
+                section p 
+                {
+                        margin-bottom: 8px;
+                }
+                section p 
+                {
+                        margin-bottom: 12px;
+                }
+                canvas 
+                {
+                        display: block;
+                        width: 100%;
+                        max-width: 800px;
+                        height: 350px;
+                        margin: 25px 0;
+                        border: 2px dashed #d9cdb9;
+                        background-color: #f4eee1;
+                }
+                input[type="range"] 
+                {
+                        display: block;
+                        margin: 12px 0;
+                        accent-color: #376b8c;
+                        width: 100%;
+                        max-width: 400px;
+                }
+                button 
+                {
+                        padding: 9px 16px;
+                        border: 2px solid #376b8c;
+                        background-color: #376b8c;
+                        color: white;
+                        font-size: 14px;
+                        cursor: pointer;
+                }
+                button:hover
+                {
+                        background-color: #28536f;
+                }
+                .highlight 
+                {
+                        position: relative;
+                        display: inline;
+                        z-index: 0;
+                        white-space: nowrap;
+                }
+                .highlight::before 
+                {
+                        filter: hue-rotate(-10deg) saturate(1.15);
+                        content: "";
+                        position: absolute;
+                        left: -20%;
+                        right: -20%;
+                        top: -3%;
+                        height: 115%;
+                        background-image: url("mistjar-highlighter-yellow.png");
+                        background-size: 105% 500%;
+                        background-position: center;
+                        background-repeat: no-repeat;
+                        z-index: -1;
+                }
+                .heading-highlight
+                {
+                        position: relative;
+                        display: inline-block;
+                        z-index: 0;
+                }
+
+                .heading-highlight::before
+                {
+                        content: "";
+                        position: absolute;
+                        left: -20%;
+                        right: -20%;
+                        top: -10%;
+                        height: 115%;
+                        background-image: url("mistjar-highlighter-blue.png");
+                        background-size: 105% 450%;
+                        background-position: center;
+                        background-repeat: no-repeat;                        
+                        z-index: -1;
+                }
+        </style>
+    </head>
+    <body>
+        <header>
+            <h1>SONIC BOOM</h1>
+            <p>Why sound reaches an observer after the jet</p>
+        </header>
+        <main>
+            <section class="intro">
+                <p>FLIGHT PHYSICS</p>
+                <h2><span class="heading-highlight">Breaking the Sound Barrier.</span></h2>
+                <p>What happens when an aircraft travels faster than the sound it produces?</p>
+                <p>Sound travels through air in the form of pressure waves. These waves spread outward in every direction, travelling at roughly 343 metres per second in air at 20°C.</p>
+                <p>But what happens when an aircraft starts travelling faster than those very waves? Well, things get a little noisy!</p>
+                <p>Sound travels at roughly <span class="highlight">343 m/s</span> in air at 20°C.</p>
+            </section>
+            <section class="simulation">
+                <h3>01 / Sound propagation</h3>
+                <p>LIVE SIMULATION</p>
+                <canvas id="waveCanvas"></canvas>
+                <div>
+                    <label for="speedSlider">Aircraft speed:</label>
+                    <strong id="speedValue">200 m/s</strong>
+                    <input type="range" id="speedSlider" min="50" max="1200" value="200">
+                    <button id="resetButton">Reset simulation</button>
+                </div>
+            </section>
+        </main>
+        <script>
+            
+        </script>
+    </body>
+</html>

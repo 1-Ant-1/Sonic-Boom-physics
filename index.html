@@ -81,14 +81,15 @@
                 }
                 section p 
                 {
-                        margin-bottom: 12px;
+                        font-size: 22px;
+                        margin-bottom: 16px;
                 }
                 canvas 
                 {
                         display: block;
                         width: 100%;
-                        max-width: 800px;
-                        height: 350px;
+                        max-width: 1100px;
+                        height: 480px;
                         margin: 25px 0;
                         border: 2px dashed #d9cdb9;
                         background-color: #f4eee1;
@@ -123,7 +124,8 @@
                 }
                 .highlight::before 
                 {
-                        filter: hue-rotate(-10deg) saturate(1.15);
+                        filter: saturate(0.65);
+                        opacity: 0.75;
                         content: "";
                         position: absolute;
                         left: -20%;
@@ -156,6 +158,8 @@
                         background-position: center;
                         background-repeat: no-repeat;                        
                         z-index: -1;
+                        filter: saturate(0.65);
+                        opacity: 0.75;
                 }
         </style>
     </head>
@@ -178,15 +182,534 @@
                 <p>LIVE SIMULATION</p>
                 <canvas id="waveCanvas"></canvas>
                 <div>
-                    <label for="speedSlider">Aircraft speed:</label>
-                    <strong id="speedValue">200 m/s</strong>
-                    <input type="range" id="speedSlider" min="50" max="1200" value="200">
-                    <button id="resetButton">Reset simulation</button>
+                    <label for="spslide">Aircraft speed:</label>
+                    <strong id="spevalue">200 m/s</strong>
+                    <input type="range" id="spslide" min="50" max="1200" value="200" step="1">
+                    <button id="reset">Reset</button><button id="play">Play</button>
                 </div>
             </section>
+            <section class="content">
+                <h2><span class="heading-highlight">What exactly is a sonic boom?</span></h2>
+
+                <p>
+                        A sonic boom is the sound produced when a shockwave created by an
+                        aircraft travelling faster than sound passes an observer. It is
+                        often described as a loud, sudden cracking or rumbling sound.
+
+                        To understand why it happens, we first need to understand that
+                        sound travels through air as pressure disturbances. When an
+                        aircraft moves through the atmosphere, it pushes against the
+                        surrounding air and produces disturbances that spread outwards.
+
+                        At ordinary speeds, these disturbances can travel ahead of the
+                        aircraft. However, when the aircraft travels faster than sound,
+                        something different happens.
+
+                        <span class="highlight">The aircraft begins moving faster than
+                        the disturbances it produces can travel through the air.</span>
+
+                        This is the starting point of the phenomenon we are investigating.
+                </p>
+                </section>
+
+
+                <section class="content">
+                <h2><span class="heading-highlight">How does sound travel through air?</span></h2>
+
+                <p>
+                        Sound travels through air in the form of pressure variations.
+                        When an object produces sound, it causes nearby air particles
+                        to vibrate, passing the disturbance from one region of air to
+                        another.
+
+                        These disturbances spread outwards as wavefronts. In our
+                        simulation, they are represented by expanding circles, with
+                        each circle showing the position of a sound wave at a
+                        particular moment.
+
+                        The speed at which these disturbances travel is approximately
+                        <span class="highlight">343 metres per second</span> in air at
+                        20 degrees Celsius.
+
+                        The distance travelled by a sound wave can be calculated using
+                        the equation <strong>d = c × t</strong>, where d represents the
+                        distance travelled, c is the speed of sound and t is the time
+                        taken.
+
+                        For example, in two seconds, a sound wave travelling at
+                        343 metres per second covers 686 metres.
+
+                        This is important because, unlike the aircraft, the sound
+                        disturbances cannot simply increase their speed to keep up
+                        with it.
+                </p>
+                </section>
+
+
+                <section class="content">
+                <h2><span class="heading-highlight">Why do the sound waves overlap?</span></h2>
+
+                <p>
+                        As an aircraft travels, it continuously produces new pressure
+                        disturbances from different positions along its flight path.
+                        Each disturbance spreads outwards at the speed of sound, even
+                        after the aircraft has moved further ahead.
+
+                        When the aircraft travels slower than sound, earlier
+                        disturbances have enough time to spread ahead of it.
+
+                        However, when its speed exceeds 343 metres per second, the
+                        aircraft begins overtaking the wavefronts produced earlier.
+                        New disturbances are then produced from positions further
+                        ahead, while the older ones continue spreading outwards.
+
+                        This creates a series of overlapping wavefronts.
+
+                        <span class="highlight">The aircraft is moving ahead of its
+                        own sound, while the earlier disturbances remain behind it.</span>
+
+                        This difference becomes particularly noticeable when
+                        comparing the two speeds in the simulation.
+                </p>
+                </section>
+
+
+                <section class="content">
+                <h2><span class="heading-highlight">How does the Mach cone form?</span></h2>
+
+                <p>
+                        When the aircraft travels faster than sound, the expanding
+                        wavefronts produced at different positions form a common
+                        outer boundary.
+
+                        This boundary creates a cone-shaped pattern known as the
+                        <span class="highlight">Mach cone</span>.
+
+                        The shockwave is associated with this cone-shaped boundary
+                        and extends behind the aircraft as it moves forward.
+
+                        Its angle depends on the relationship between the aircraft's
+                        velocity and the speed of sound. This relationship is
+                        described by the equation:
+
+                        <strong>sin(θ) = c / v = 1 / M</strong>
+
+                        Here, θ represents the half-angle of the Mach cone, c is the
+                        speed of sound, v is the aircraft's velocity and M is its
+                        Mach number.
+
+                        The Mach number itself is calculated using:
+
+                        <strong>M = v / c</strong>
+
+                        For example, an aircraft travelling at 686 metres per second
+                        in air where sound travels at 343 metres per second has a
+                        Mach number of 2.
+
+                        Its Mach cone has a half-angle of 30 degrees.
+
+                        <span class="highlight">As the aircraft travels faster,
+                        the Mach cone becomes narrower.</span>
+                </p>
+                </section>
+
+
+                <section class="content">
+                <h2><span class="heading-highlight">Why does the observer hear it later?</span></h2>
+
+                <p>
+                        Now consider someone standing on the ground while a
+                        supersonic aircraft flies overhead.
+
+                        The aircraft passes above the observer and continues moving
+                        forward, but the shockwave extends outwards from its flight
+                        path. It takes time for this shockwave to reach the
+                        observer's position.
+
+                        The aircraft may therefore have travelled a considerable
+                        distance ahead before the shockwave finally passes over
+                        the person.
+
+                        When it arrives, the sudden pressure change is detected by
+                        the observer as a sonic boom.
+
+                        The time delay depends on the aircraft's altitude, its speed
+                        and the speed of sound.
+
+                        For an aircraft flying horizontally at a constant altitude,
+                        with an observer directly beneath its flight path, the delay
+                        after it passes overhead can be calculated using:
+
+                        <strong>Δt = (h / c) × √(1 − 1 / M²)</strong>
+
+                        Here, Δt is the time delay, h is the aircraft's altitude
+                        above the observer, c is the speed of sound and M is the
+                        aircraft's Mach number.
+
+                        For an aircraft at an altitude of 1,000 metres travelling
+                        at Mach 2, the delay is approximately 5.05 seconds.
+
+                        <span class="highlight">The aircraft passes overhead first,
+                        but the shockwave reaches the observer afterwards.</span>
+                </p>
+                </section>
+
+
+                <section class="content">
+                <h2><span class="heading-highlight">Does changing the speed affect the delay?</span></h2>
+
+                <p>
+                        Yes. The aircraft's speed affects both the shape of the
+                        Mach cone and the time at which its shockwave reaches
+                        an observer.
+
+                        At a higher Mach number, the cone becomes narrower,
+                        changing the position at which its boundary intersects
+                        the ground.
+
+                        The altitude also matters because a shockwave generally
+                        has a greater distance to travel before reaching someone
+                        on the ground when the aircraft is flying higher.
+
+                        This is why the delay cannot be explained by aircraft
+                        speed alone. It depends on the geometry of the flight
+                        path and the observer's position as well.
+
+                        The arrival-time equation from the previous section
+                        demonstrates this relationship for an observer directly
+                        beneath the flight path.
+
+                        <span class="highlight">The sonic boom is heard when the
+                        shockwave reaches the observer, not simply when the
+                        aircraft crosses the sound barrier.</span>
+                </p>
+                </section>
+
+
+                <section class="content">
+                <h2><span class="heading-highlight">Now, try it yourself.</span></h2>
+
+                <p>
+                        Use the simulation above to observe how the aircraft
+                        behaves at different speeds.
+
+                        First, set the velocity to
+                        <span class="highlight">200 metres per second</span>
+                        and press Play.
+
+                        Notice how the expanding sound waves can travel ahead
+                        of the aircraft.
+
+                        Now reset the simulation and increase the velocity to
+                        <span class="highlight">500 metres per second</span>.
+
+                        The aircraft is now travelling faster than sound, so
+                        watch how it moves ahead of the wavefronts it produces.
+
+                        Notice how the overlapping circles form a cone-shaped
+                        boundary and how the observer does not receive the
+                        shockwave immediately when the aircraft passes.
+
+                        Try adjusting the speed again to see how the wave
+                        pattern changes.
+
+                        If you are unsure why the aircraft behaves differently
+                        at these two speeds, compare the movement of the aircraft
+                        with the expanding circles.
+
+                        The difference between the two runs demonstrates the
+                        central idea behind the sonic boom.
+                </p>
+                </section>
+
+
+                <section class="content">
+                <h2><span class="heading-highlight">The aircraft has passed. The sound hasn't.</span></h2>
+
+                <p>
+                        The delay between an aircraft passing and an observer
+                        hearing its sonic boom is caused by the way sound travels
+                        through the atmosphere.
+
+                        A supersonic aircraft moves faster than the pressure
+                        disturbances it produces, creating overlapping wavefronts
+                        whose outer boundary forms a Mach cone.
+
+                        This shockwave extends behind the aircraft and spreads
+                        through the surrounding air.
+
+                        An observer outside the aircraft's path may see the
+                        aircraft pass before the shockwave reaches their location.
+
+                        Only when the pressure disturbance passes that observer
+                        is the sonic boom heard.
+
+                        <span class="highlight">The aircraft does not need to be
+                        nearby when the sonic boom is heard. The shockwave simply
+                        needs time to reach the observer.</span>
+                </p>
+             </section>
         </main>
-        <script>
-            
+        <script>                         
+                const aircraft = new Image();
+                aircraft.src = "aircraft.png";
+
+                const observer = new Image();
+                observer.src = "observer.png";
+
+                const canvas = document.getElementById("waveCanvas");
+                const ctx = canvas.getContext("2d");
+
+                const slider = document.getElementById("spslide");
+                const speed = document.getElementById("spevalue");
+                const reset = document.getElementById("reset");
+                const play = document.getElementById("play");
+
+                canvas.width = 1100;
+                canvas.height = 480;
+
+                let planeX = 40;
+                let waves = [];
+
+                let running = false;
+                let finished = false;
+                let planeStopped = false;
+
+                let lastTime = 0;
+                let waveClock = 0;
+
+                let boomHeard = false;
+                let boomTimer = 0;
+
+                const soundSpeed = 343;
+                const scale = 0.55;
+                const waveInterval = 0.18;
+
+                //draw
+                function drawScene()
+                {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                const currentSpeed = Number(slider.value);
+                const mach = currentSpeed / soundSpeed;
+
+                //ground
+                ctx.beginPath();
+                ctx.moveTo(0, 395);
+                ctx.lineTo(1100, 395);
+                ctx.strokeStyle = "#777777";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                //waves_expand
+                for (let wave of waves)
+                {
+                        const radius = wave.age * soundSpeed * scale;
+                        const alpha = Math.max(0.08, 0.7 - wave.age / 8);
+
+                        ctx.beginPath();
+                        ctx.arc(wave.x, wave.y, radius, 0, Math.PI * 2);
+                        ctx.strokeStyle = "rgba(55, 107, 140, " + alpha + ")";
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                }
+
+                //aircraft
+                if (!planeStopped && aircraft.complete && aircraft.naturalWidth > 0)
+                {
+                        ctx.save();
+                        ctx.translate(planeX + 260, 100);
+                        ctx.scale(-1, 1);
+                        ctx.drawImage(aircraft, 0, 0, 260, 130);
+                        ctx.restore();
+                }
+
+                //obv
+                if (observer.complete && observer.naturalWidth > 0)
+                {
+                        ctx.drawImage(observer, 950, 220, 130, 195);
+                }
+
+                //machvalue
+                ctx.fillStyle = "#30343b";
+                ctx.font = "22px Schoolbell, cursive";
+
+                if (mach < 1)
+                {
+                        ctx.fillText("SUBSONIC | Mach " + mach.toFixed(2), 25, 35);
+                }
+                else
+                {
+                        ctx.fillText("SUPERSONIC | Mach " + mach.toFixed(2), 25, 35);
+                }
+
+                //sonic BOOM!
+                if (boomTimer > 0)
+                {
+                        ctx.font = "30px Schoolbell, cursive";
+                        ctx.fillStyle = "#c34b36";
+                        ctx.fillText("SONIC BOOM!", 450, 55);
+                }
+                }
+
+                //animation
+                function animate(time)
+                {
+                if (!running) return;
+
+                if (lastTime === 0)
+                {
+                        lastTime = time;
+                }
+
+                let dt = Math.min((time - lastTime) / 1000, 0.05);
+                lastTime = time;
+
+                const currentSpeed = Number(slider.value);
+
+                if (!planeStopped)
+                {
+                        // Move aircraft
+                        planeX += currentSpeed * scale * dt;
+
+                        // Emit sound from the nose tip
+                        waveClock += dt;
+
+                        while (waveClock >= waveInterval)
+                        {
+                        waves.push({
+                                x: planeX + 260,
+                                y: 165,
+                                age: 0
+                        });
+
+                        waveClock -= waveInterval;
+                        }
+
+                        // Stop aircraft after it leaves the canvas
+                        if (planeX > canvas.width)
+                        {
+                        planeStopped = true;
+                        }
+                }
+
+                //waves_expansion
+                for (let wave of waves)
+                {
+                        const oldRadius = wave.age * soundSpeed * scale;
+
+                        wave.age += dt;
+
+                        const newRadius = wave.age * soundSpeed * scale;
+
+                        // Check whether a wave reaches the observer
+                        const dx = 1015 - wave.x;
+                        const dy = 317 - wave.y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+
+                        if (
+                        !boomHeard &&
+                        currentSpeed > soundSpeed &&
+                        oldRadius < distance &&
+                        newRadius >= distance
+                        )
+                        {
+                        boomHeard = true;
+                        boomTimer = 2;
+                        }
+                }
+
+                //deleting waves beyond canvas
+                waves = waves.filter(wave => wave.age < 8);
+
+                if (boomTimer > 0)
+                {
+                        boomTimer -= dt;
+                }
+
+                drawScene();
+
+                //end when aircraft/waves are out of canvas
+                if (planeStopped && waves.length === 0)
+                {
+                        running = false;
+                        finished = true;
+                        play.textContent = "Play again";
+                        return;
+                }
+
+                requestAnimationFrame(animate);
+                }
+
+                //Play/pause
+                play.addEventListener("click", function()
+                {
+                if (running)
+                {
+                        running = false;
+                        play.textContent = "Play";
+                        return;
+                }
+
+                if (finished)
+                {
+                        resetSim();
+                }
+
+                if (waves.length === 0)
+                {
+                        waves.push({
+                        x: planeX + 260,
+                        y: 165,
+                        age: 0
+                        });
+                }
+
+                running = true;
+                lastTime = 0;
+                play.textContent = "Pause";
+
+                requestAnimationFrame(animate);
+                });
+
+                //reset
+                function resetSim()
+                {
+                running = false;
+                finished = false;
+                planeStopped = false;
+
+                planeX = 40;
+                waves = [];
+
+                lastTime = 0;
+                waveClock = 0;
+
+                boomHeard = false;
+                boomTimer = 0;
+
+                play.textContent = "Play";
+
+                drawScene();
+                }
+
+                reset.addEventListener("click", function()
+                {
+                resetSim();
+                });
+
+                //speed slider
+                slider.addEventListener("input", function()
+                {
+                speed.textContent = slider.value + " m/s";
+                drawScene();
+                });
+
+                //load images
+                aircraft.onload = drawScene;
+                observer.onload = drawScene;
+
+                drawScene();
         </script>
     </body>
 </html>
